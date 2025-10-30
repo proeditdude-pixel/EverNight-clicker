@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EverNight Clicker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0e5e5;
+            text-align: center;
+            color: #333;
+        }
+        #game-container {
+            margin-top: 50px;
+        }
+        #click-image {
+            width: 200px; /* Adjust the size as needed */
+            cursor: pointer;
+        }
+        #essence-count {
+            font-size: 32px;
+            margin-top: 20px;
+        }
+        #upgrade {
+            margin-top: 30px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>EverNight Clicker</h1>
+    <div id="game-container">
+        <img id="click-image" src="https://gifyu.com/image/b3ikl" alt="Collect Night Essence">
+        <div id="essence-count">Essence: 0</div>
+        <div id="upgrade">
+            <button id="upgrade-button" disabled>Upgrade (Cost: 10 Essence)</button>
+        </div>
+    </div>
+
+    <script>
+        let essence = 0;
+        let essencePerClick = 1;
+        let upgradeCost = 10;
+
+        const clickImage = document.getElementById('click-image');
+        const essenceCount = document.getElementById('essence-count');
+        const upgradeButton = document.getElementById('upgrade-button');
+
+        clickImage.addEventListener('click', () => {
+            essence += essencePerClick;
+            essenceCount.textContent = `Essence: ${essence}`;
+            checkUpgrade();
+        });
+
+        upgradeButton.addEventListener('click', () => {
+            if (essence >= upgradeCost) {
+                essence -= upgradeCost;
+                essencePerClick++;
+                upgradeCost = Math.floor(upgradeCost * 1.5); // Increase cost for the next upgrade
+                essenceCount.textContent = `Essence: ${essence}`;
+                upgradeButton.textContent = `Upgrade (Cost: ${upgradeCost} Essence)`;
+                checkUpgrade();
+            }
+        });
+
+        function checkUpgrade() {
+            upgradeButton.disabled = essence < upgradeCost;
+        }
+    </script>
+</body>
+</html>
